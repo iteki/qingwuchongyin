@@ -82,7 +82,8 @@ const guest=[
 ];
 const titles={guest:'照片认领留言板',compare:'底片叠加比对记录',...Object.fromEntries(photos.map(p=>[p.id,p.code+' '+p.title])),...Object.fromEntries(docList.map(d=>[d.id,d.title])),...Object.fromEntries(mails.map(m=>[m.id,m.subject]))};
 const navs=[['home','网站首页'],['gallery','影像档案'],['archives','地方旧闻'],['guest','留言板'],['mail','站内信'],['investigate','调查笔记']];
-function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{}}
+let archivePreview=false;
+function save(){if(archivePreview)return;try{localStorage.setItem(key,JSON.stringify(S))}catch{}}
 function seen(id){if(!S.seen.includes(id)){S.seen.push(id);save()}}
 function note(id){seen(id);if(!S.noted.includes(id)){S.noted.push(id);save()}render()}
 S.noted=S.noted.filter(id=>id!=='childhood');
@@ -283,6 +284,7 @@ document.addEventListener('submit',e=>{
   familyDraft=true;error='';render()
  }
 });
+if(new URLSearchParams(location.search).get('archive')==='1'){archivePreview=true;S={...S,started:true,stage:6,completed:[0,1,2,3,4,5],ending:true};page='ending'}
 render();
 
 
