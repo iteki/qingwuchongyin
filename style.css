@@ -43,3 +43,26 @@
  .side .newtag.unread,.nav .mailDot{animation:mailBlink 1.5s ease-in-out infinite}
  @keyframes mailBlink{50%{opacity:.4}}
 }
+
+/* 手机适配（2027-01-01）：只影响760px以下，桌面版不变 */
+@media(max-width:760px){
+ html,body{overflow-x:clip}
+ button{min-height:40px}
+ .tile button,.panorama button.hot{min-height:0}
+ .link{padding-top:6px;padding-bottom:6px}
+ .nav button{min-height:44px;padding:8px 10px}
+ .toolbar{height:auto;min-height:44px}
+ .toolbar button{min-height:36px;padding:4px 8px}
+ .tools button{min-height:44px;min-width:44px}
+ .side .sideBtn,.footerlinks button{min-height:44px}
+ input,select,textarea{font-size:16px}
+ input:not([type=range]):not([type=checkbox]),select{min-height:44px}
+ input[type=range]{height:40px;min-width:90px}
+ summary{min-height:40px;padding-top:6px;padding-bottom:6px}
+ .table{font-size:15px}
+ .table td,.table th{padding:6px 4px;overflow-wrap:anywhere}
+ .photobox{touch-action:none}
+ dialog{max-width:96vw;width:min(850px,96vw);padding:8px}
+ .doc{overflow-wrap:anywhere}
+ .endingText,.captiontext{overflow-wrap:anywhere}
+}

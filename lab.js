@@ -17,7 +17,7 @@ function letterLinks(id){const link=({lead:linkLab('paper','前往报刊档案�
 function docExtra(id){return ({roster:linkLab('match','整理姓名卡 »'),statement:journal(),missing:lab().named?journal():linkLab('name','给许愿回信'),boxlog:linkLab('room2','回到储物架'),case:pLink('fake','收藏返校照请打开影像详情')})[id]||''}
 function photoIntro(id){
  if(S.ending)return '';
- const text={p87:'先把照片下方的「亮度」滑块向右拖，再用鼠标单击照片里多出来的人。放大后可按住鼠标拖动照片。',p94:linkLab('repair','阿琴上传了六张碎片 · 复原旧婚照'),p96:linkLab('scan','查看灯箱底片与扫描件')};
+ const text={p87:'先把照片下方的「亮度」滑块向右拖，再单击照片里多出来的人。放大后可按住拖动照片，手机可双指缩放。',p94:linkLab('repair','阿琴上传了六张碎片 · 复原旧婚照'),p96:linkLab('scan','查看灯箱底片与扫描件')};
  if(!text[id])return id==='fake'?'<p class="taskNote">请将此照收入资料夹，再使用 '+navLink('compare','比对工具')+'</p>':'';
  return '<div class="notice taskNote">'+text[id]+(id==='p87'?'<label class="labRange">对比度 <input id="levelContrast" type="range" min="60" max="160" value="92"></label>'+feedback:'')+(lab()[id]?' ✓ 已记录　'+journal():'')+'</div>'
 }
@@ -228,7 +228,7 @@ function bench(){
   }
   steps='<div class="notice">'+steps+next+'</div>';
  }
- return panel('青溪影像比对工具　Ver. 1.02','<p class="taskNote">从资料夹导入返校照作为底图，再分别检查人物和校门。'+linkLab('room2','回暗房')+'　'+pLink('fake','查看返校照')+'</p><div class="labrow">'+choose('base','底图')+choose('top','叠片')+'</div>'+(ok?'<div class="scope" id="scope">'+shot(byId(f.base))+'<div id="layer" style="'+poseCSS(pose)+'">'+shot(byId(f.top))+'</div></div><small class="taskNote">拖动叠片，滚轮缩放。差值模式下，重合部分接近黑色。</small><div class="labrow">'+act('diff',pose.diff?'普通模式':'差值模式')+act('hide',pose.hide?'显示叠片':'隐藏叠片')+act('zero','重置')+'</div>'+[['z','缩放',75,130,.5],['r','旋转',-8,8,.1],['a','透明度',0,100,1]].map(([id,t,l,h,s])=>'<label class="slider">'+t+'<input type="range" id="pose'+id+'" min="'+l+'" max="'+h+'" step="'+s+'" value="'+pose[id]+'"><output>'+pose[id]+'</output></label>').join('')+act('align','记录本次重合区域'):'<p class="notice">先在底片灯箱保存需要的格子，并把返校照收入资料夹。请选择两张不同的影像。</p>')+feedback+steps+'　'+journal())
+ return panel('青溪影像比对工具　Ver. 1.02','<p class="taskNote">从资料夹导入返校照作为底图，再分别检查人物和校门。'+linkLab('room2','回暗房')+'　'+pLink('fake','查看返校照')+'</p><div class="labrow">'+choose('base','底图')+choose('top','叠片')+'</div>'+(ok?'<div class="scope" id="scope">'+shot(byId(f.base))+'<div id="layer" style="'+poseCSS(pose)+'">'+shot(byId(f.top))+'</div></div><small class="taskNote">拖动叠片，滚轮或下方滑杆缩放。差值模式下，重合部分接近黑色。</small><div class="labrow">'+act('diff',pose.diff?'普通模式':'差值模式')+act('hide',pose.hide?'显示叠片':'隐藏叠片')+act('zero','重置')+'</div>'+[['z','缩放',75,130,.5],['r','旋转',-8,8,.1],['a','透明度',0,100,1]].map(([id,t,l,h,s])=>'<label class="slider">'+t+'<input type="range" id="pose'+id+'" min="'+l+'" max="'+h+'" step="'+s+'" value="'+pose[id]+'"><output>'+pose[id]+'</output></label>').join('')+act('align','记录本次重合区域'):'<p class="notice">先在底片灯箱保存需要的格子，并把返校照收入资料夹。请选择两张不同的影像。</p>')+feedback+steps+'　'+journal())
 }
 function poseCSS(p){return 'transform:translate('+p.x+'%,'+p.y+'%) rotate('+p.r+'deg) scale('+p.z/100+');opacity:'+(p.hide?0:p.diff?1:p.a/100)+';mix-blend-mode:'+(p.diff?'difference':'normal')}
 function drawPose(){let p=lab().pose;$('#layer').style.cssText=poseCSS(p);for(let key of ['z','r','a']){let x=$('#pose'+key);x.value=p[key];x.nextElementSibling.textContent=p[key]}save()}
@@ -347,7 +347,7 @@ document.addEventListener('pointerup',e=>{
  if(!gesture||gesture.id!==e.pointerId)return;
  let {el,item,type,moved}=gesture;gesture=null;
  if(type==='piece'){if(!moved)item.r=(item.r+1)%4;lockBit(item)}
- if(type==='mark'&&!moved){
+ if(type==='mark'&&!moved&&Date.now()-(window.__pinchAt||0)>400){
  let [x,y]=probe(e,el.firstElementChild);
  if(brightness>=116&&x>.82&&x<.995&&y>.15&&y<.9){
  lab().p87=true;remember('p87');showMsg('✓ 暗处多了个孩子。已记录到调查笔记。',true);

@@ -82,3 +82,17 @@ summary{cursor:pointer;color:#244d7b}
 .cardZone[data-zone="5"]{background:#faf5df;border:1px solid #bda881;min-height:94px}
 #absence #response:not(:empty){margin-top:8px}
 @media(max-width:740px){.ledger2{display:block}.words2{max-height:30vh;z-index:1}.cardZone{min-height:42px}}
+
+/* 手机适配（2027-01-01） */
+@media(max-width:760px){
+ .cardZone button{min-height:40px}
+ .cardZone .slip{padding:8px 10px}
+ .faces button{min-height:44px}
+ .rolls button{min-height:44px}
+ .sdkkeys button{min-height:44px}
+ .strip button{min-height:44px}
+ .labrow button,.labrow .link{min-height:40px}
+ .slider input{height:40px}
+ .ledger{overflow-wrap:anywhere;letter-spacing:0}
+ .words2{overscroll-behavior:contain}
+}
