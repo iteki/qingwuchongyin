@@ -1,3 +1,49 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="请勿冲印：一部发生于2014年的虚构网络灵异推理游戏"><title>请勿冲印 · 青溪旧影</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="door.css"><link rel="stylesheet" href="lab.css"><script defer src="lab.js"></script><script defer src="door.js"></script><script defer src="game.js"></script></head>
-<body><noscript>请启用 JavaScript 后开始游戏。</noscript><div id="app"></div><dialog id="modal"><div id="modal-body"></div></dialog></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="请勿冲印：一部发生于2014年的虚构网络灵异推理游戏"><title>请勿冲印 · 青溪旧影</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="door.css"><link rel="stylesheet" href="lab.css">
+<style>
+#langSwitch{position:fixed;top:8px;right:8px;z-index:9999;display:flex;gap:2px;background:rgba(24,27,25,.72);border:1px solid rgba(190,185,160,.55);border-radius:999px;padding:3px;font:13px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;backdrop-filter:blur(3px)}
+#langSwitch button{border:0;background:transparent;color:#cfc9b4;padding:3px 9px;border-radius:999px;cursor:pointer;font:inherit;box-shadow:none;min-height:0!important;white-space:nowrap}
+#langSwitch button.on{background:#c9c7ad;color:#272b24;font-weight:bold}
+#langSwitch button:hover{color:#fff}
+#langSwitch button.on:hover{color:#272b24}
+@media(max-width:760px){#langSwitch{top:6px;right:6px;font-size:12px}#langSwitch button{padding:3px 7px}}
+html[lang="zh-TW"] body{font-family:"PMingLiU","MingLiU","PingFang TC","Microsoft JhengHei",serif}
+html[lang="ja"] body{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","MS PMincho",serif}
+</style>
+<script>
+(function(){
+ var lang='zh';
+ try{
+  var q=new URLSearchParams(location.search).get('lang');
+  lang=q||localStorage.getItem('qingxi_lang')||'zh';
+ }catch(e){}
+ if(['zh','tw','ja'].indexOf(lang)<0)lang='zh';
+ window.__lang=lang;
+ document.documentElement.lang=lang==='tw'?'zh-TW':lang==='ja'?'ja':'zh-CN';
+ var titles={zh:'请勿冲印 · 青溪旧影',tw:'請勿沖印 · 青溪舊影',ja:'現像するな · 青渓旧影'};
+ var descs={zh:'请勿冲印：一部发生于2014年的虚构网络灵异推理游戏',tw:'請勿沖印：一部發生於2014年的虛構網路靈異推理遊戲',ja:'現像するな：2014年を舞台にした架空のネット怪異推理ゲーム'};
+ document.title=titles[lang];
+ var meta=document.querySelector('meta[name="description"]');if(meta)meta.content=descs[lang];
+ var suffix=lang==='zh'?'':'.'+lang;
+ document.addEventListener('DOMContentLoaded',function(){
+  ['lab','door','game'].forEach(function(name){
+   var s=document.createElement('script');
+   s.src=name+suffix+'.js';s.async=false;
+   document.body.appendChild(s);
+  });
+  var box=document.createElement('nav');box.id='langSwitch';box.setAttribute('aria-label','Language');
+  [['zh','简体'],['tw','繁體'],['ja','日本語']].forEach(function(pair){
+   var b=document.createElement('button');b.type='button';b.textContent=pair[1];
+   if(pair[0]===lang)b.className='on';
+   b.onclick=function(){
+    if(pair[0]===lang)return;
+    try{localStorage.setItem('qingxi_lang',pair[0])}catch(e){}
+    var url=new URL(location.href);url.searchParams.set('lang',pair[0]);location.href=url.toString();
+   };
+   box.appendChild(b);
+  });
+  document.body.appendChild(box);
+ });
+})();
+</script></head>
+<body><noscript>请启用 JavaScript 后开始游戏。 / 請啟用 JavaScript 後開始遊戲。 / JavaScriptを有効にしてからゲームを開始してください。</noscript><div id="app"></div><dialog id="modal"><div id="modal-body"></div></dialog></body></html>
