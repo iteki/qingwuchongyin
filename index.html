@@ -38,6 +38,7 @@ html[lang="ja"] body{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","
    b.onclick=function(){
     if(pair[0]===lang)return;
     try{localStorage.setItem('qingxi_lang',pair[0])}catch(e){}
+    try{var st=history.state;if(st&&st.page)sessionStorage.setItem('qingxi_route',JSON.stringify({page:st.page,activeDoc:st.activeDoc||''}))}catch(e){}
     var url=new URL(location.href);url.searchParams.set('lang',pair[0]);location.href=url.toString();
    };
    box.appendChild(b);
