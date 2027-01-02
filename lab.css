@@ -110,3 +110,9 @@ summary{cursor:pointer;color:#244d7b}
  .labrow input[type=range]{flex:1;min-width:0}
 }
 html,body{overflow-x:hidden}
+
+/* 手机端底片灯箱：隐藏底片条，一次只看一格，左右按钮切换（2027-01-02 用户定） */
+@media(max-width:760px){
+ .strip{display:none}
+ button[data-id="prev"],button[data-id="next"]{min-width:64px;min-height:48px;font-size:20px}
+}
