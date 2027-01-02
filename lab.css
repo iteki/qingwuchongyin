@@ -96,3 +96,17 @@ summary{cursor:pointer;color:#244d7b}
  .ledger{overflow-wrap:anywhere;letter-spacing:0}
  .words2{overscroll-behavior:contain}
 }
+
+/* 手机适配修正（2027-01-02）：底片灯箱页横向溢出 */
+@media(max-width:760px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .layout>*{min-width:0}
+ .panel,.pad{min-width:0;max-width:100%}
+ .strip{max-width:100%;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+ .strip button{scroll-snap-align:start}
+ .filmMain{width:100%;max-width:420px}
+ .filmMain .shot{height:100%}
+ .pad .taskNote{font-size:17px;line-height:1.55}
+ .labrow input[type=range]{flex:1;min-width:0}
+}
+html,body{overflow-x:hidden}
