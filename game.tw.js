@@ -291,6 +291,7 @@ document.addEventListener('submit',e=>{
 });
 try{var __r=JSON.parse(sessionStorage.getItem('qingxi_route')||'null');sessionStorage.removeItem('qingxi_route');if(__r&&__r.page&&__r.page!=='start'&&S.started){page=__r.page;activeDoc=__r.activeDoc||''}}catch(e){}
 if(new URLSearchParams(location.search).get('archive')==='1'){archivePreview=true;S={...S,started:true,stage:6,completed:[0,1,2,3,4,5],ending:true};page='ending'}
+const __film=Number(new URLSearchParams(location.search).get('film'));if(__film>=28&&__film<=51){archivePreview=true;S={...S,started:true,stage:Math.max(S.stage,3),lab:{...(S.lab||{}),roll:__film,frame:1,pos:false}};page='lab';activeDoc='film'}
 render();
 
 
